@@ -1,0 +1,166 @@
+{
+  "about": "A falsified result fails reproduction, so the bundle is invalid and has no level.",
+  "expect": {
+    "checks": [
+      [
+        "input.strict",
+        "pass"
+      ],
+      [
+        "container.shape",
+        "pass"
+      ],
+      [
+        "schema",
+        "pass"
+      ],
+      [
+        "id",
+        "pass"
+      ],
+      [
+        "key.pinned",
+        "pass"
+      ],
+      [
+        "signature",
+        "pass"
+      ],
+      [
+        "profile.body",
+        "pass"
+      ],
+      [
+        "profile.metadata",
+        "pass"
+      ],
+      [
+        "records.root",
+        "pass"
+      ],
+      [
+        "records.wellformed",
+        "pass"
+      ],
+      [
+        "profile.digest",
+        "skipped"
+      ],
+      [
+        "result.reproduce",
+        "fail"
+      ],
+      [
+        "chain.link",
+        "skipped"
+      ],
+      [
+        "chain.order",
+        "skipped"
+      ],
+      [
+        "policy",
+        "fail"
+      ]
+    ],
+    "level": null,
+    "policy": false,
+    "properties": {
+      "anchored": "false",
+      "attested": "false",
+      "cosigned": "false",
+      "inputs_attested": "not_applicable",
+      "reproduced": "false",
+      "signed": "false"
+    },
+    "subject": "sha256:7d07646e7a45619ebe01ffaa9b1642be7519fd076a5a17636d0710706df66088",
+    "unresolved_signers": [],
+    "valid": false
+  },
+  "nitro_test_root": false,
+  "pinned_keys": [
+    "producer"
+  ],
+  "policy": {
+    "attestations": [],
+    "cosigners": {
+      "keys": [
+        "ed25519:48cca97f8993ffaebcac9728d7f94f7144f18090d329d9370a7dfc42db38d14d",
+        "ed25519:1325b850c2871916eae203f0efc3c8987f64e5e3cdb27679e6d1fa97808357e6"
+      ],
+      "threshold": 2
+    },
+    "log_threshold": 1,
+    "logs": [
+      {
+        "id": "log.example.org/envelope-conformance",
+        "log_key": "log.example.org/envelope-conformance+7c67abda+AduZX+JRadFByrm7upK6oB+fLh7OffTLKsBRkPN/zB+d",
+        "package": null,
+        "type": "envelope-log",
+        "witness_threshold": 2,
+        "witnesses": [
+          "witness-0.example.org+3c219a00+BMBQxWN6RPqGKf/zzMziMAyzYqY9mdlfxUFFJm9DMkRa",
+          "witness-1.example.org+63cbc646+BCASy5DKYOjl2Nr2biJy0iM+BIbVV+jGYUHtiSAXfX63",
+          "witness-2.example.org+d7dba598+BPgMzNzkrhwHriCKKt+ZoxCuQgfgMG+gI2EQsGgnu7jQ"
+        ]
+      }
+    ],
+    "min_level": 1,
+    "profile": null,
+    "require": [
+      "signed",
+      "anchored"
+    ],
+    "schema": "envelope.policy/1",
+    "signer_classes": null
+  },
+  "prev": null,
+  "sidecar": null,
+  "subject": {
+    "body": {
+      "created_at": "2026-01-10T01:00:00Z",
+      "limitations": [
+        "Demo profile: for conformance testing only."
+      ],
+      "prev": null,
+      "producer": {
+        "key_id": "ed25519:10ba682c8ad13513971e8b56881aab8bd702bb807796eca81932c735a94d6e6d"
+      },
+      "records": {
+        "count": 3,
+        "inline": [
+          {
+            "n": 12,
+            "schema": "demo.note/1",
+            "text": "r3"
+          },
+          {
+            "n": 20,
+            "schema": "demo.note/1",
+            "text": "r2"
+          },
+          {
+            "n": 10,
+            "schema": "demo.note/1",
+            "text": "r1"
+          }
+        ],
+        "root": "sha256:39835e47e0ea963bcf1a7fdeb85da35347ba309f568e767e575a9b41410d61e2"
+      },
+      "result": {
+        "sum": "999"
+      },
+      "schema": "demo.batch/1",
+      "window": {
+        "end": "2026-01-10T01:00:00Z",
+        "start": "2026-01-10T00:00:00Z"
+      }
+    },
+    "id": "sha256:7d07646e7a45619ebe01ffaa9b1642be7519fd076a5a17636d0710706df66088",
+    "signature": {
+      "alg": "ed25519",
+      "key_id": "ed25519:10ba682c8ad13513971e8b56881aab8bd702bb807796eca81932c735a94d6e6d",
+      "value": "lGfNXG1ii9DA7eNYLVGCcYTC1z/Mwb5yr28WzxvUkdTwbc8sv7SFUhI8m5NtZNYxBBdhgYySFZ12UE33xAfkAg=="
+    }
+  }
+}

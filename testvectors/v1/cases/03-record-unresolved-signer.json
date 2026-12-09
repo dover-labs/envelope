@@ -1,0 +1,102 @@
+{
+  "about": "sig_set with one unpinned signer: that signature is ignored and listed; the record is signed.",
+  "expect": {
+    "checks": [
+      [
+        "input.strict",
+        "pass"
+      ],
+      [
+        "container.shape",
+        "pass"
+      ],
+      [
+        "schema",
+        "pass"
+      ],
+      [
+        "id",
+        "pass"
+      ],
+      [
+        "key.pinned",
+        "pass"
+      ],
+      [
+        "signature",
+        "pass"
+      ],
+      [
+        "profile.body",
+        "pass"
+      ],
+      [
+        "profile.metadata",
+        "pass"
+      ],
+      [
+        "records.root",
+        "skipped"
+      ],
+      [
+        "records.wellformed",
+        "skipped"
+      ],
+      [
+        "profile.digest",
+        "skipped"
+      ],
+      [
+        "result.reproduce",
+        "skipped"
+      ],
+      [
+        "chain.link",
+        "skipped"
+      ],
+      [
+        "chain.order",
+        "skipped"
+      ]
+    ],
+    "level": 0,
+    "policy": null,
+    "properties": {
+      "anchored": "false",
+      "attested": "false",
+      "cosigned": "false",
+      "inputs_attested": "not_applicable",
+      "reproduced": "false",
+      "signed": "true"
+    },
+    "subject": "sha256:ac394161c9405268f61121e22f21c802cac5af8b48f6d63009a5796ebb207326",
+    "unresolved_signers": [
+      "ed25519:24aa2a5589edcb57fea0be3552f065de6d3a837feaccf60f8bde018fa4926b6a"
+    ],
+    "valid": true
+  },
+  "nitro_test_root": false,
+  "pinned_keys": [
+    "producer"
+  ],
+  "policy": null,
+  "prev": null,
+  "sidecar": null,
+  "subject": {
+    "n": 5,
+    "schema": "demo.note/1",
+    "sig_set": [
+      {
+        "alg": "ed25519",
+        "key_id": "ed25519:10ba682c8ad13513971e8b56881aab8bd702bb807796eca81932c735a94d6e6d",
+        "value": "Tch8QeFnYo+POfM22myVKZahWBcXf10YabzwscxjAWuyQYNmiQ1qSjo1I6Kso+OdMe/Od0lzLCHMgB4oayG2Bw=="
+      },
+      {
+        "alg": "ed25519",
+        "key_id": "ed25519:24aa2a5589edcb57fea0be3552f065de6d3a837feaccf60f8bde018fa4926b6a",
+        "value": "75DULPdmc+lyCG0K5okLSse3E7LYe4d9AHbE3/6PFd5jIDP54xpYkh0FE9Kbw1rAsNOXNam1RKZkBn8TBZJuCw=="
+      }
+    ],
+    "text": "two signers"
+  }
+}

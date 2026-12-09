@@ -1,0 +1,15 @@
+[package]
+name = "envelope-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "envelope"
+path = "src/main.rs"
+
+[dependencies]
+envelope = { path = "../envelope" }
+ed25519-dalek.workspace = true
+rand_core.workspace = true
+zeroize.workspace = true

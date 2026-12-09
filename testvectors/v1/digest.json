@@ -1,0 +1,66 @@
+[
+  {
+    "digest": "sha256:0a77f16b9af2f9d4b84a0bd0dffa788269ea2c1505e0c306e07aea15dc546bb7",
+    "kind": "test",
+    "major": 1,
+    "ns": "cem",
+    "value": {
+      "a": "ç\t",
+      "b": [
+        1,
+        true,
+        null
+      ]
+    }
+  },
+  {
+    "digest": "sha256:a45d7fa456018bd40cc2aab6cfaabc7da16ed7c716ab314676d59c4452de0bbb",
+    "kind": "test",
+    "major": 1,
+    "ns": "envelope",
+    "value": 1
+  },
+  {
+    "digest": "sha256:1201f797330c71bdeebb9bf6845851529f4168cd4ee1e3f0b818f28b42a588ab",
+    "kind": "note",
+    "major": 1,
+    "ns": "demo",
+    "value": {
+      "n": 1,
+      "schema": "demo.note/1",
+      "text": "hello"
+    }
+  },
+  {
+    "digest": "sha256:512a25367b0ca245dac1880f982af4ee35c4be9e452f4f0fc4cee545c7cb81e8",
+    "kind": "transfer",
+    "major": 1,
+    "ns": "brbr",
+    "value": {
+      "amount": "100",
+      "schema": "brbr.transfer/1"
+    }
+  },
+  {
+    "digest": "sha256:6ecf3299ef3dc8fc58c151d581be638dc77263e7737eb0d57835fe40f674a88b",
+    "kind": "note",
+    "major": 2,
+    "ns": "demo",
+    "value": {
+      "n": 1,
+      "schema": "demo.note/1",
+      "text": "hello"
+    }
+  },
+  {
+    "digest": "sha256:63d5db5f124b30a53b22815e0fec95fee02569fa4a3f8871e668447cb0a2eda3",
+    "kind": "note.signed",
+    "major": 1,
+    "ns": "demo",
+    "value": {
+      "n": 1,
+      "schema": "demo.note/1",
+      "text": "hello"
+    }
+  }
+]

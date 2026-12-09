@@ -1,0 +1,15 @@
+{
+  "about": "Record id (signatures removed) and signed-form id (signatures included).",
+  "record": {
+    "n": 3,
+    "schema": "demo.note/1",
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "ed25519:10ba682c8ad13513971e8b56881aab8bd702bb807796eca81932c735a94d6e6d",
+      "value": "RLtUuK4wO8elrti6ePjWKvHKC0zrluLpPS237x2fGJze715bRy0Umt2CsEmAWieWIKcCFTs7ecL3B4JBObrXDA=="
+    },
+    "text": "signed note"
+  },
+  "record_id": "sha256:b6cc4541fa7d65ffcdc3387c7ef1149e66738f634ab84001ccc088422cfb42ad",
+  "signed_id": "sha256:4e5a492e0c8519aa65676cb0f6c3214d00f3c32dd1149e6b4db9724c293e039c"
+}

@@ -1,0 +1,93 @@
+{
+  "about": "A signed record: valid, signed, level 0.",
+  "expect": {
+    "checks": [
+      [
+        "input.strict",
+        "pass"
+      ],
+      [
+        "container.shape",
+        "pass"
+      ],
+      [
+        "schema",
+        "pass"
+      ],
+      [
+        "id",
+        "pass"
+      ],
+      [
+        "key.pinned",
+        "pass"
+      ],
+      [
+        "signature",
+        "pass"
+      ],
+      [
+        "profile.body",
+        "pass"
+      ],
+      [
+        "profile.metadata",
+        "pass"
+      ],
+      [
+        "records.root",
+        "skipped"
+      ],
+      [
+        "records.wellformed",
+        "skipped"
+      ],
+      [
+        "profile.digest",
+        "skipped"
+      ],
+      [
+        "result.reproduce",
+        "skipped"
+      ],
+      [
+        "chain.link",
+        "skipped"
+      ],
+      [
+        "chain.order",
+        "skipped"
+      ]
+    ],
+    "level": 0,
+    "policy": null,
+    "properties": {
+      "anchored": "false",
+      "attested": "false",
+      "cosigned": "false",
+      "inputs_attested": "not_applicable",
+      "reproduced": "false",
+      "signed": "true"
+    },
+    "subject": "sha256:b6cc4541fa7d65ffcdc3387c7ef1149e66738f634ab84001ccc088422cfb42ad",
+    "unresolved_signers": [],
+    "valid": true
+  },
+  "nitro_test_root": false,
+  "pinned_keys": [
+    "producer"
+  ],
+  "policy": null,
+  "prev": null,
+  "sidecar": null,
+  "subject": {
+    "n": 3,
+    "schema": "demo.note/1",
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "ed25519:10ba682c8ad13513971e8b56881aab8bd702bb807796eca81932c735a94d6e6d",
+      "value": "RLtUuK4wO8elrti6ePjWKvHKC0zrluLpPS237x2fGJze715bRy0Umt2CsEmAWieWIKcCFTs7ecL3B4JBObrXDA=="
+    },
+    "text": "signed note"
+  }
+}

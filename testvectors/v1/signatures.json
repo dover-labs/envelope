@@ -1,0 +1,79 @@
+[
+  {
+    "about": "valid",
+    "id": "sha256:1201f797330c71bdeebb9bf6845851529f4168cd4ee1e3f0b818f28b42a588ab",
+    "major": 1,
+    "message_hex": "64656d6f2f76312f736967007368613235363a31323031663739373333306337316264656562623962663638343538353135323966343136386364346565316533663062383138663238623432613538386162",
+    "ns": "demo",
+    "public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+    "sig_domain": "sig",
+    "signature_b64": "3EL2eqaQF0dMcwLovhXZ/cKn8z/Vu8ikWx/logPMXOv/2DjmcVbXRgjP8RIqaG8HWScxIfYmMKyvR3ppsfPUDw==",
+    "valid": true
+  },
+  {
+    "about": "wrong signature domain",
+    "id": "sha256:1201f797330c71bdeebb9bf6845851529f4168cd4ee1e3f0b818f28b42a588ab",
+    "major": 1,
+    "message_hex": "64656d6f2f76312f636f7369676e6174757265007368613235363a31323031663739373333306337316264656562623962663638343538353135323966343136386364346565316533663062383138663238623432613538386162",
+    "ns": "demo",
+    "public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+    "sig_domain": "cosignature",
+    "signature_b64": "3EL2eqaQF0dMcwLovhXZ/cKn8z/Vu8ikWx/logPMXOv/2DjmcVbXRgjP8RIqaG8HWScxIfYmMKyvR3ppsfPUDw==",
+    "valid": false
+  },
+  {
+    "about": "wrong namespace",
+    "id": "sha256:1201f797330c71bdeebb9bf6845851529f4168cd4ee1e3f0b818f28b42a588ab",
+    "major": 1,
+    "message_hex": "63656d2f76312f736967007368613235363a31323031663739373333306337316264656562623962663638343538353135323966343136386364346565316533663062383138663238623432613538386162",
+    "ns": "cem",
+    "public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+    "sig_domain": "sig",
+    "signature_b64": "3EL2eqaQF0dMcwLovhXZ/cKn8z/Vu8ikWx/logPMXOv/2DjmcVbXRgjP8RIqaG8HWScxIfYmMKyvR3ppsfPUDw==",
+    "valid": false
+  },
+  {
+    "about": "non-canonical S (S + L)",
+    "id": "sha256:1201f797330c71bdeebb9bf6845851529f4168cd4ee1e3f0b818f28b42a588ab",
+    "major": 1,
+    "message_hex": "64656d6f2f76312f736967007368613235363a31323031663739373333306337316264656562623962663638343538353135323966343136386364346565316533663062383138663238623432613538386162",
+    "ns": "demo",
+    "public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+    "sig_domain": "sig",
+    "signature_b64": "3EL2eqaQF0dMcwLovhXZ/cKn8z/Vu8ikWx/logPMXOvsrC5DjLnpnt5r6bUIYk4cWScxIfYmMKyvR3ppsfPUHw==",
+    "valid": false
+  },
+  {
+    "about": "flipped bit in R",
+    "id": "sha256:1201f797330c71bdeebb9bf6845851529f4168cd4ee1e3f0b818f28b42a588ab",
+    "major": 1,
+    "message_hex": "64656d6f2f76312f736967007368613235363a31323031663739373333306337316264656562623962663638343538353135323966343136386364346565316533663062383138663238623432613538386162",
+    "ns": "demo",
+    "public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+    "sig_domain": "sig",
+    "signature_b64": "3EL2eqaQF0dMcwPovhXZ/cKn8z/Vu8ikWx/logPMXOv/2DjmcVbXRgjP8RIqaG8HWScxIfYmMKyvR3ppsfPUDw==",
+    "valid": false
+  },
+  {
+    "about": "non-canonical base64 (missing padding)",
+    "id": "sha256:1201f797330c71bdeebb9bf6845851529f4168cd4ee1e3f0b818f28b42a588ab",
+    "major": 1,
+    "message_hex": "64656d6f2f76312f736967007368613235363a31323031663739373333306337316264656562623962663638343538353135323966343136386364346565316533663062383138663238623432613538386162",
+    "ns": "demo",
+    "public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+    "sig_domain": "sig",
+    "signature_b64": "3EL2eqaQF0dMcwLovhXZ/cKn8z/Vu8ikWx/logPMXOv/2DjmcVbXRgjP8RIqaG8HWScxIfYmMKyvR3ppsfPUDw",
+    "valid": false
+  },
+  {
+    "about": "small-order public key",
+    "id": "sha256:1201f797330c71bdeebb9bf6845851529f4168cd4ee1e3f0b818f28b42a588ab",
+    "major": 1,
+    "message_hex": "64656d6f2f76312f736967007368613235363a31323031663739373333306337316264656562623962663638343538353135323966343136386364346565316533663062383138663238623432613538386162",
+    "ns": "demo",
+    "public_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+    "sig_domain": "sig",
+    "signature_b64": "3EL2eqaQF0dMcwLovhXZ/cKn8z/Vu8ikWx/logPMXOv/2DjmcVbXRgjP8RIqaG8HWScxIfYmMKyvR3ppsfPUDw==",
+    "valid": false
+  }
+]

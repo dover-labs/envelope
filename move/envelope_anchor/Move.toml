@@ -1,0 +1,7 @@
+[package]
+name = "envelope_anchor"
+edition = "2024"
+license = "Apache-2.0"
+
+[addresses]
+envelope_anchor = "0x0"
