@@ -1,0 +1,176 @@
+{
+  "about": "prev names another id: chain.link fails.",
+  "expect": {
+    "checks": [
+      [
+        "input.strict",
+        "pass"
+      ],
+      [
+        "container.shape",
+        "pass"
+      ],
+      [
+        "schema",
+        "pass"
+      ],
+      [
+        "id",
+        "pass"
+      ],
+      [
+        "key.pinned",
+        "pass"
+      ],
+      [
+        "signature",
+        "pass"
+      ],
+      [
+        "profile.body",
+        "pass"
+      ],
+      [
+        "profile.metadata",
+        "pass"
+      ],
+      [
+        "records.root",
+        "pass"
+      ],
+      [
+        "records.wellformed",
+        "pass"
+      ],
+      [
+        "profile.digest",
+        "skipped"
+      ],
+      [
+        "result.reproduce",
+        "pass"
+      ],
+      [
+        "chain.link",
+        "fail"
+      ],
+      [
+        "chain.order",
+        "pass"
+      ]
+    ],
+    "level": null,
+    "policy": null,
+    "properties": {
+      "anchored": "false",
+      "attested": "false",
+      "cosigned": "false",
+      "inputs_attested": "not_applicable",
+      "reproduced": "false",
+      "signed": "false"
+    },
+    "subject": "sha256:2da804ef0104c9186350906ce05a6539b1c6d790657ad0f510e9f494e35ad90b",
+    "unresolved_signers": [],
+    "valid": false
+  },
+  "nitro_test_root": false,
+  "pinned_keys": [
+    "producer"
+  ],
+  "policy": null,
+  "prev": {
+    "body": {
+      "created_at": "2026-01-10T01:00:00Z",
+      "limitations": [
+        "Demo profile: for conformance testing only."
+      ],
+      "prev": null,
+      "producer": {
+        "key_id": "ed25519:10ba682c8ad13513971e8b56881aab8bd702bb807796eca81932c735a94d6e6d"
+      },
+      "records": {
+        "count": 3,
+        "inline": [
+          {
+            "n": 12,
+            "schema": "demo.note/1",
+            "text": "r3"
+          },
+          {
+            "n": 20,
+            "schema": "demo.note/1",
+            "text": "r2"
+          },
+          {
+            "n": 10,
+            "schema": "demo.note/1",
+            "text": "r1"
+          }
+        ],
+        "root": "sha256:39835e47e0ea963bcf1a7fdeb85da35347ba309f568e767e575a9b41410d61e2"
+      },
+      "result": {
+        "sum": "42"
+      },
+      "schema": "demo.batch/1",
+      "window": {
+        "end": "2026-01-10T01:00:00Z",
+        "start": "2026-01-10T00:00:00Z"
+      }
+    },
+    "id": "sha256:abf1e3508aa5a8dbfd003dbcd26fc3a6072d88e9ba9e3ab2359c32052e099dc8",
+    "signature": {
+      "alg": "ed25519",
+      "key_id": "ed25519:10ba682c8ad13513971e8b56881aab8bd702bb807796eca81932c735a94d6e6d",
+      "value": "a/JW1sJ12eBgdh0nuQZfWCRjvB8EOFR4eN9viNN2EYhRzsQD38YZNGlokWmPe6ojbCmQClfs6MfgB3uSBIjyCQ=="
+    }
+  },
+  "sidecar": null,
+  "subject": {
+    "body": {
+      "created_at": "2026-01-10T02:00:00Z",
+      "limitations": [
+        "Demo profile: for conformance testing only."
+      ],
+      "prev": "sha256:b6cc4541fa7d65ffcdc3387c7ef1149e66738f634ab84001ccc088422cfb42ad",
+      "producer": {
+        "key_id": "ed25519:10ba682c8ad13513971e8b56881aab8bd702bb807796eca81932c735a94d6e6d"
+      },
+      "records": {
+        "count": 3,
+        "inline": [
+          {
+            "n": 12,
+            "schema": "demo.note/1",
+            "text": "r3"
+          },
+          {
+            "n": 20,
+            "schema": "demo.note/1",
+            "text": "r2"
+          },
+          {
+            "n": 10,
+            "schema": "demo.note/1",
+            "text": "r1"
+          }
+        ],
+        "root": "sha256:39835e47e0ea963bcf1a7fdeb85da35347ba309f568e767e575a9b41410d61e2"
+      },
+      "result": {
+        "sum": "42"
+      },
+      "schema": "demo.batch/1",
+      "window": {
+        "end": "2026-01-10T02:00:00Z",
+        "start": "2026-01-10T01:00:00Z"
+      }
+    },
+    "id": "sha256:2da804ef0104c9186350906ce05a6539b1c6d790657ad0f510e9f494e35ad90b",
+    "signature": {
+      "alg": "ed25519",
+      "key_id": "ed25519:10ba682c8ad13513971e8b56881aab8bd702bb807796eca81932c735a94d6e6d",
+      "value": "InR8qmVWZTaHlJLdJz9YSp2TrVJg/NuoDQv+GX10QoehHdH3DDP+OYyb2z5sWW+VPxLtBIKYFhogPmaPbXJXCg=="
+    }
+  }
+}

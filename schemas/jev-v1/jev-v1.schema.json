@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schemas/envelope/jev-v1.schema.json",
+  "title": "Envelope Profile: TypeSafe Jev v1 (ns = jev, major = 1)",
+  "description": "Closed normative JSON Schemas for jev.classifier-ref/1, jev.gate-result/1, jev.bundle/1, and jev.result/1.",
+  "$defs": {
+    "sha256_id": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "key_id": {
+      "type": "string",
+      "pattern": "^ed25519:[0-9a-f]{64}$"
+    },
+    "rfc3339_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "signature_obj": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "key_id", "value"],
+      "properties": {
+        "alg": { "const": "ed25519" },
+        "key_id": { "$ref": "#/$defs/key_id" },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "$ref": "#/$defs/rfc3339_utc" },
+        "end": { "$ref": "#/$defs/rfc3339_utc" }
+      }
+    },
+    "calibration_band": {
+      "type": "string",
+      "enum": [
+        "TIER_A_HIGH_CERTAINTY",
+        "TIER_B_MODERATE_CERTAINTY",
+        "TIER_C_LOW_CONFIDENCE"
+      ]
+    },
+    "source_class": {
+      "type": "string",
+      "enum": [
+        "hardwired-asic",
+        "tee-enclave",
+        "wasm-det",
+        "zkvm-proof"
+      ]
+    },
+    "classifier_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "classifier_id",
+        "name",
+        "version",
+        "topology_class",
+        "parameter_count",
+        "weights_digest",
+        "mask_digest",
+        "vocabulary",
+        "calibration_thresholds",
+        "created_at"
+      ],
+      "properties": {
+        "schema": { "const": "jev.classifier-ref/1" },
+        "classifier_id": { "$ref": "#/$defs/sha256_id" },
+        "name": { "type": "string", "pattern": "^[a-z0-9-]{1,64}$" },
+        "version": { "type": "integer", "minimum": 1 },
+        "topology_class": { "type": "string", "minLength": 1 },
+        "parameter_count": { "type": "integer", "minimum": 1 },
+        "weights_digest": { "$ref": "#/$defs/sha256_id" },
+        "mask_digest": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/sha256_id" }] },
+        "vocabulary": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "calibration_thresholds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tier_a_min_margin_q8", "tier_b_min_margin_q8"],
+          "properties": {
+            "tier_a_min_margin_q8": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "tier_b_min_margin_q8": { "type": "integer", "minimum": 0, "maximum": 255 }
+          }
+        },
+        "created_at": { "$ref": "#/$defs/rfc3339_utc" }
+      }
+    },
+    "gate_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "classifier_ref",
+        "input_digest",
+        "discriminant",
+        "enum_output",
+        "confidence_q8",
+        "margin_q8",
+        "calibration_band",
+        "hardware_execution_cycles",
+        "observed_at"
+      ],
+      "properties": {
+        "schema": { "const": "jev.gate-result/1" },
+        "classifier_ref": { "$ref": "#/$defs/sha256_id" },
+        "input_digest": { "$ref": "#/$defs/sha256_id" },
+        "discriminant": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "enum_output": { "type": "string", "minLength": 1 },
+        "confidence_q8": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "margin_q8": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "calibration_band": { "$ref": "#/$defs/calibration_band" },
+        "hardware_execution_cycles": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+          ]
+        },
+        "observed_at": { "$ref": "#/$defs/rfc3339_utc" },
+        "sig": { "$ref": "#/$defs/signature_obj" }
+      }
+    },
+    "bundle_body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "created_at",
+        "emitter",
+        "classifier",
+        "engine",
+        "window",
+        "results",
+        "summary",
+        "source_classes",
+        "limitations",
+        "prev"
+      ],
+      "properties": {
+        "schema": { "const": "jev.bundle/1" },
+        "created_at": { "$ref": "#/$defs/rfc3339_utc" },
+        "emitter": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["key_id"],
+          "properties": {
+            "key_id": { "$ref": "#/$defs/key_id" }
+          }
+        },
+        "classifier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "digest"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "digest": { "$ref": "#/$defs/sha256_id" }
+          }
+        },
+        "engine": { "const": "jev-eval/1" },
+        "window": { "$ref": "#/$defs/window" },
+        "results": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["count", "root", "inline"],
+          "properties": {
+            "count": { "type": "integer", "minimum": 0 },
+            "root": { "$ref": "#/$defs/sha256_id" },
+            "inline": {
+              "oneOf": [
+                { "type": "null" },
+                { "type": "array", "items": { "$ref": "#/$defs/gate_result" } }
+              ]
+            }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "source_classes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/source_class" }
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 8,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "prev": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/sha256_id" }] }
+      }
+    },
+    "bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bundle_id", "body", "signature"],
+      "properties": {
+        "bundle_id": { "$ref": "#/$defs/sha256_id" },
+        "body": { "$ref": "#/$defs/bundle_body" },
+        "signature": { "$ref": "#/$defs/signature_obj" }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "subject_id",
+        "classifier_digest",
+        "window",
+        "discriminant",
+        "enum_output",
+        "status",
+        "trust_level",
+        "properties",
+        "policy_digest",
+        "anchor"
+      ],
+      "properties": {
+        "schema": { "const": "jev.result/1" },
+        "subject_id": { "$ref": "#/$defs/sha256_id" },
+        "classifier_digest": { "$ref": "#/$defs/sha256_id" },
+        "window": { "$ref": "#/$defs/window" },
+        "discriminant": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "enum_output": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "trust_level": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "properties": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "policy_digest": { "$ref": "#/$defs/sha256_id" },
+        "anchor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["log", "anchored_root", "time_bound"],
+          "properties": {
+            "log": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "id"],
+              "properties": {
+                "type": { "type": "string", "minLength": 1 },
+                "id": { "type": "string", "minLength": 1 }
+              }
+            },
+            "anchored_root": { "$ref": "#/$defs/sha256_id" },
+            "time_bound": { "$ref": "#/$defs/rfc3339_utc" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "about": "An unsigned record is valid but not signed and has no level.",
+  "expect": {
+    "checks": [
+      [
+        "input.strict",
+        "pass"
+      ],
+      [
+        "container.shape",
+        "pass"
+      ],
+      [
+        "schema",
+        "pass"
+      ],
+      [
+        "id",
+        "pass"
+      ],
+      [
+        "key.pinned",
+        "skipped"
+      ],
+      [
+        "signature",
+        "skipped"
+      ],
+      [
+        "profile.body",
+        "pass"
+      ],
+      [
+        "profile.metadata",
+        "pass"
+      ],
+      [
+        "records.root",
+        "skipped"
+      ],
+      [
+        "records.wellformed",
+        "skipped"
+      ],
+      [
+        "profile.digest",
+        "skipped"
+      ],
+      [
+        "result.reproduce",
+        "skipped"
+      ],
+      [
+        "chain.link",
+        "skipped"
+      ],
+      [
+        "chain.order",
+        "skipped"
+      ]
+    ],
+    "level": null,
+    "policy": null,
+    "properties": {
+      "anchored": "false",
+      "attested": "false",
+      "cosigned": "false",
+      "inputs_attested": "not_applicable",
+      "reproduced": "false",
+      "signed": "false"
+    },
+    "subject": "sha256:6b4253cd1b1166cfcc4e2ddbd3bbdfc918b20076e0c1fbaae0838e734c6e43c3",
+    "unresolved_signers": [],
+    "valid": true
+  },
+  "nitro_test_root": false,
+  "pinned_keys": [
+    "producer"
+  ],
+  "policy": null,
+  "prev": null,
+  "sidecar": null,
+  "subject": {
+    "n": 4,
+    "schema": "demo.note/1",
+    "text": "unsigned note"
+  }
+}

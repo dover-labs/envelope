@@ -1,0 +1,114 @@
+{
+  "about": "Digests-only: records checks and reproduction are skipped.",
+  "expect": {
+    "checks": [
+      [
+        "input.strict",
+        "pass"
+      ],
+      [
+        "container.shape",
+        "pass"
+      ],
+      [
+        "schema",
+        "pass"
+      ],
+      [
+        "id",
+        "pass"
+      ],
+      [
+        "key.pinned",
+        "pass"
+      ],
+      [
+        "signature",
+        "pass"
+      ],
+      [
+        "profile.body",
+        "pass"
+      ],
+      [
+        "profile.metadata",
+        "pass"
+      ],
+      [
+        "records.root",
+        "skipped"
+      ],
+      [
+        "records.wellformed",
+        "skipped"
+      ],
+      [
+        "profile.digest",
+        "skipped"
+      ],
+      [
+        "result.reproduce",
+        "skipped"
+      ],
+      [
+        "chain.link",
+        "skipped"
+      ],
+      [
+        "chain.order",
+        "skipped"
+      ]
+    ],
+    "level": 0,
+    "policy": null,
+    "properties": {
+      "anchored": "false",
+      "attested": "false",
+      "cosigned": "false",
+      "inputs_attested": "not_applicable",
+      "reproduced": "false",
+      "signed": "true"
+    },
+    "subject": "sha256:a3cb9514e8af8d61337eb3f8db41614f176e764b91f1ce8e6b556d3bee97e1e9",
+    "unresolved_signers": [],
+    "valid": true
+  },
+  "nitro_test_root": false,
+  "pinned_keys": [
+    "producer"
+  ],
+  "policy": null,
+  "prev": null,
+  "sidecar": null,
+  "subject": {
+    "body": {
+      "created_at": "2026-01-10T01:00:00Z",
+      "limitations": [
+        "Demo profile: for conformance testing only."
+      ],
+      "prev": null,
+      "producer": {
+        "key_id": "ed25519:10ba682c8ad13513971e8b56881aab8bd702bb807796eca81932c735a94d6e6d"
+      },
+      "records": {
+        "count": 3,
+        "inline": null,
+        "root": "sha256:39835e47e0ea963bcf1a7fdeb85da35347ba309f568e767e575a9b41410d61e2"
+      },
+      "result": {
+        "sum": "42"
+      },
+      "schema": "demo.batch/1",
+      "window": {
+        "end": "2026-01-10T01:00:00Z",
+        "start": "2026-01-10T00:00:00Z"
+      }
+    },
+    "id": "sha256:a3cb9514e8af8d61337eb3f8db41614f176e764b91f1ce8e6b556d3bee97e1e9",
+    "signature": {
+      "alg": "ed25519",
+      "key_id": "ed25519:10ba682c8ad13513971e8b56881aab8bd702bb807796eca81932c735a94d6e6d",
+      "value": "cgabaDEd24w2bjjVpKucdjoX/+PLbwD18mckT012h+v/vJlwZ/mzSgN00/qaTbA3OuTA+AwyMN092eHj06Z9Cw=="
+    }
+  }
+}

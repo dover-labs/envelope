@@ -1,0 +1,10 @@
+[package]
+name = "envelope-jev"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Envelope v1 domain profile for TypeSafe Jev semantic decision gates (ns = jev, major = 1)."
+
+[dependencies]
+envelope = { path = "../envelope" }
+x509-parser = { workspace = true }

@@ -1,0 +1,217 @@
+{
+  "about": "Debug enclave, expired leaf certificate and wrong subject all fail; and without the test root configured, the real verifier refuses the chain.",
+  "expect": {
+    "checks": [
+      [
+        "input.strict",
+        "pass"
+      ],
+      [
+        "container.shape",
+        "pass"
+      ],
+      [
+        "schema",
+        "pass"
+      ],
+      [
+        "id",
+        "pass"
+      ],
+      [
+        "key.pinned",
+        "pass"
+      ],
+      [
+        "signature",
+        "pass"
+      ],
+      [
+        "profile.body",
+        "pass"
+      ],
+      [
+        "profile.metadata",
+        "pass"
+      ],
+      [
+        "records.root",
+        "skipped"
+      ],
+      [
+        "records.wellformed",
+        "skipped"
+      ],
+      [
+        "profile.digest",
+        "skipped"
+      ],
+      [
+        "result.reproduce",
+        "skipped"
+      ],
+      [
+        "chain.link",
+        "skipped"
+      ],
+      [
+        "chain.order",
+        "skipped"
+      ],
+      [
+        "sidecar",
+        "pass"
+      ],
+      [
+        "anchor.0",
+        "pass"
+      ],
+      [
+        "attestation.0",
+        "fail"
+      ],
+      [
+        "attestation.1",
+        "fail"
+      ],
+      [
+        "attestation.2",
+        "fail"
+      ],
+      [
+        "policy",
+        "fail"
+      ]
+    ],
+    "level": 1,
+    "policy": false,
+    "properties": {
+      "anchored": "true",
+      "attested": "false",
+      "cosigned": "false",
+      "inputs_attested": "not_applicable",
+      "reproduced": "false",
+      "signed": "true"
+    },
+    "subject": "sha256:5dcf4a64cac3ee76baf05fb46d22d08dfc7c705743bc2f93b44f7b784da516af",
+    "unresolved_signers": [],
+    "valid": true
+  },
+  "nitro_test_root": true,
+  "pinned_keys": [
+    "enclave"
+  ],
+  "policy": {
+    "attestations": [
+      {
+        "max_age_seconds": 3600,
+        "measurements": [
+          "nitro:sha384:f9ef9e90faeaa081ecc89e9b42d9ae3cd66e614dbd6e291c26dcab57cf843f0da7aa6825174426a0ac5dfa566b718691:82a2cfa214294146a721ad48b3e7de920129c3aa41d5d022d443ada80b8593a9f8192a489bcf07eb820eb497698dbc15:ca31eca09bb3daca85dcd224ccd52dfe172e8a194337dd3b1cdb256a459c2e27038a6945ac39de66cad1b214153efaff"
+        ],
+        "type": "aws-nitro/1"
+      }
+    ],
+    "cosigners": {
+      "keys": [
+        "ed25519:48cca97f8993ffaebcac9728d7f94f7144f18090d329d9370a7dfc42db38d14d"
+      ],
+      "threshold": 1
+    },
+    "log_threshold": 1,
+    "logs": [
+      {
+        "id": "log.example.org/envelope-conformance",
+        "log_key": "log.example.org/envelope-conformance+7c67abda+AduZX+JRadFByrm7upK6oB+fLh7OffTLKsBRkPN/zB+d",
+        "package": null,
+        "type": "envelope-log",
+        "witness_threshold": 2,
+        "witnesses": [
+          "witness-0.example.org+3c219a00+BMBQxWN6RPqGKf/zzMziMAyzYqY9mdlfxUFFJm9DMkRa",
+          "witness-1.example.org+63cbc646+BCASy5DKYOjl2Nr2biJy0iM+BIbVV+jGYUHtiSAXfX63",
+          "witness-2.example.org+d7dba598+BPgMzNzkrhwHriCKKt+ZoxCuQgfgMG+gI2EQsGgnu7jQ"
+        ]
+      }
+    ],
+    "min_level": 2,
+    "profile": null,
+    "require": [
+      "signed",
+      "anchored",
+      "attested"
+    ],
+    "schema": "envelope.policy/1",
+    "signer_classes": null
+  },
+  "prev": null,
+  "sidecar": {
+    "anchors": [
+      {
+        "proof": {
+          "count": 4,
+          "index": 2,
+          "path": [
+            "1baa3f9d502a865f34f0bcc328d89b29adacf70d4bcaea3846bfec84565fd799",
+            "296a894f7cc7a41b0379776d2b2dad1e191d682bf84b6993fb8a759876429336"
+          ]
+        },
+        "receipt": {
+          "anchored_at": "2026-01-11T00:00:00Z",
+          "anchored_root": "sha256:621e0f3e3acd5a5ba0355b29c8a498377fb7c8772536e168da647642181e6825",
+          "count": 4,
+          "entry": {
+            "checkpoint": "log.example.org/envelope-conformance\n4\nauSRQXhdLEocHxhzKW81Bhotf1w5UeUfmnmjw9hdLJc=\n\n— log.example.org/envelope-conformance fGer2jKlqgesyoCtBU7fVuhB01t2vwsS7JX23Mn6JmF81lcttjutUzgTsD1OZd+J3r0BFyZ6pOasip/L6pNKpi2Owwc=\n— witness-0.example.org PCGaAAAAAABpYuhkS1Z2UUQwPbLBoJUgRKYGT8lwDWUUsq5d9gX2plxdOyDjch0a/AcU7jvmRcC8oIcDOcRNG2jpcVqJp1i9LMcBAg==\n— witness-1.example.org Y8vGRgAAAABpYujIlyS9zkN7YtoJfI9sjBFvkMwvbpFUAmZxwCtntutH3/VATRbUXwNqg27DY0kF2T8W1iEor9fmw46BWD2TPbFfBA==\n— witness-2.example.org 19ulmAAAAABpYugy1PBgOLZ63iAyI7vU7bzQgZbyweZjEsbFC6f8tvDrQ+Uhldo0qCBRSlQXMWkD6ZQFT0QP1EgUn/ALg063MpLdCQ==\n",
+            "inclusion": [
+              "Xx90ikhpuHHSnDEMcZAeXZehBucggSpIFPysvsGrKik=",
+              "Jkg5FPWNTUchN83NIMGyiuDCH0SkgyQABpZgkQbpCaE="
+            ],
+            "leaf_index": 2
+          },
+          "log": {
+            "id": "log.example.org/envelope-conformance",
+            "type": "envelope-log"
+          },
+          "schema": "envelope.anchor/1"
+        }
+      }
+    ],
+    "attestations": [
+      {
+        "binding": "report-data",
+        "enclave_sig": null,
+        "evidence": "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",
+        "schema": "envelope.attestation/1",
+        "subject": "sha256:5dcf4a64cac3ee76baf05fb46d22d08dfc7c705743bc2f93b44f7b784da516af",
+        "type": "aws-nitro/1"
+      },
+      {
+        "binding": "report-data",
+        "enclave_sig": null,
+        "evidence": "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",
+        "schema": "envelope.attestation/1",
+        "subject": "sha256:5dcf4a64cac3ee76baf05fb46d22d08dfc7c705743bc2f93b44f7b784da516af",
+        "type": "aws-nitro/1"
+      },
+      {
+        "binding": "report-data",
+        "enclave_sig": null,
+        "evidence": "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",
+        "schema": "envelope.attestation/1",
+        "subject": "sha256:5dcf4a64cac3ee76baf05fb46d22d08dfc7c705743bc2f93b44f7b784da516af",
+        "type": "aws-nitro/1"
+      }
+    ],
+    "cosignatures": [],
+    "schema": "envelope.sidecar/1",
+    "subject": "sha256:5dcf4a64cac3ee76baf05fb46d22d08dfc7c705743bc2f93b44f7b784da516af"
+  },
+  "subject": {
+    "n": 7,
+    "schema": "demo.note/1",
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "ed25519:39884b4fb0b64144d2e4081fbb0884cd1a52c062446cdefd2407184fd3e61dce",
+      "value": "yv7FRg+901uO4jkK3pP+yv2JPKeEHc7ax2pbwwlxaWXh1z9kQpcSY31g2/3RMZ7CgimKmdlRoaKPqfUWV3PIBg=="
+    },
+    "text": "attested note"
+  }
+}

@@ -1,0 +1,10 @@
+[package]
+name = "envelope-vectors"
+description = "Generator and checker for Envelope test vectors, with the demo conformance profile"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+envelope = { path = "../envelope" }

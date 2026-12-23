@@ -1,0 +1,21 @@
+[package]
+name = "envelope"
+description = "Envelope v1 core library (canonical JSON, digests, Merkle proofs, signatures, anchors, attestations)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["nitro"]
+nitro = ["dep:ciborium", "dep:p384", "dep:x509-parser"]
+
+[dependencies]
+sha2.workspace = true
+ed25519-dalek.workspace = true
+curve25519-dalek.workspace = true
+base64.workspace = true
+ciborium = { workspace = true, optional = true }
+p384 = { workspace = true, optional = true }
+x509-parser = { workspace = true, optional = true }
+
+[dev-dependencies]

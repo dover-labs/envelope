@@ -1,0 +1,86 @@
+{
+  "accept": [
+    {
+      "canonical": "{\"a\":\"ç\\t\",\"b\":[1,true,null]}",
+      "input": "{\"b\":[1,true,null],\"a\":\"ç\\t\"}"
+    },
+    {
+      "canonical": "{\"a\":[],\"m\":{},\"z\":0}",
+      "input": " { \"z\" : 0 , \"a\" : [ ] , \"m\" : { } } "
+    },
+    {
+      "canonical": "\"\\u0001\\u001f/ 😀\\\"\\\\\"",
+      "input": "\"\\u0001\\u001F\\u007f\\/\\u2028\\ud83d\\ude00\\\"\\\\\""
+    },
+    {
+      "canonical": "[9007199254740991,-9007199254740991,0,-1]",
+      "input": "[9007199254740991,-9007199254740991,0,-1]"
+    },
+    {
+      "canonical": "\"\\b\\f\\n\\r\\t\"",
+      "input": "\"\\b\\f\\n\\r\\t\""
+    },
+    {
+      "canonical": "{\"1\":4,\"B\":1,\"_\":3,\"a\":2}",
+      "input": "{\"B\":1,\"a\":2,\"_\":3,\"1\":4}"
+    }
+  ],
+  "reject": [
+    {
+      "input_b64": "eyJhIjoxLCJhIjoyfQ==",
+      "why": "duplicate key"
+    },
+    {
+      "input_b64": "MS4w",
+      "why": "fraction"
+    },
+    {
+      "input_b64": "MWUz",
+      "why": "exponent"
+    },
+    {
+      "input_b64": "LTA=",
+      "why": "negative zero"
+    },
+    {
+      "input_b64": "OTAwNzE5OTI1NDc0MDk5Mg==",
+      "why": "integer out of range"
+    },
+    {
+      "input_b64": "MDE=",
+      "why": "leading zero"
+    },
+    {
+      "input_b64": "Ilx1ZDgwMCI=",
+      "why": "unpaired surrogate"
+    },
+    {
+      "input_b64": "eyLDqSI6MX0=",
+      "why": "non-ASCII key"
+    },
+    {
+      "input_b64": "77u/e30=",
+      "why": "byte-order mark"
+    },
+    {
+      "input_b64": "IsCAIg==",
+      "why": "invalid UTF-8"
+    },
+    {
+      "input_b64": "Iu2ggCI=",
+      "why": "invalid UTF-8 (encoded surrogate)"
+    },
+    {
+      "input_b64": "WzFdIFsyXQ==",
+      "why": "trailing content"
+    },
+    {
+      "input_b64": "ImEBIg==",
+      "why": "control character in string"
+    },
+    {
+      "input_b64": "eyJhIjoxLH0=",
+      "why": "trailing comma"
+    }
+  ]
+}
