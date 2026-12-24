@@ -1,0 +1,56 @@
+{
+  "EnvelopeAnchor": [
+    {
+      "type": "function",
+      "name": "anchor",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        { "name": "root", "type": "bytes32" },
+        { "name": "count", "type": "uint64" }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "isAnchored",
+      "stateMutability": "view",
+      "inputs": [{ "name": "root", "type": "bytes32" }],
+      "outputs": [{ "name": "", "type": "bool" }]
+    },
+    {
+      "type": "event",
+      "name": "Anchored",
+      "anonymous": false,
+      "inputs": [
+        { "name": "root", "type": "bytes32", "indexed": true },
+        { "name": "count", "type": "uint64", "indexed": false },
+        { "name": "timestampMs", "type": "uint64", "indexed": false },
+        { "name": "sender", "type": "address", "indexed": true }
+      ]
+    }
+  ],
+  "EnclaveRegistry": [
+    {
+      "type": "function",
+      "name": "registerEnclave",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        { "name": "allowlistId", "type": "bytes32" },
+        { "name": "ed25519PublicKey", "type": "bytes32" },
+        { "name": "measurementHash", "type": "bytes32" },
+        { "name": "attestedMs", "type": "uint64" }
+      ],
+      "outputs": [{ "name": "enclaveId", "type": "bytes32" }]
+    },
+    {
+      "type": "function",
+      "name": "isCurrent",
+      "stateMutability": "view",
+      "inputs": [
+        { "name": "enclaveId", "type": "bytes32" },
+        { "name": "nowMs", "type": "uint64" }
+      ],
+      "outputs": [{ "name": "", "type": "bool" }]
+    }
+  ]
+}

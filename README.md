@@ -44,6 +44,10 @@ lean spec/proofs/JevQ4ShiftAdd.lean
 - Hardware and TEE attestations label input provenance. They do not prevent physical hardware attacks.
 - Reference code is unaudited unless `CHANGELOG.md` lists a signed audit report.
 
+## Optional Rails
+
+Opt-in agentic, HTTP API, chain-anchor, content-addressed storage, attestation, and metering adapters live under [`rails/`](rails/README.md). Core Rust, C99, and Lean 4 verifiers remain offline and zero-dependency.
+
 ## License
 
 Apache-2.0. See `LICENSE` and `NOTICE`.

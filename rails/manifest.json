@@ -1,0 +1,179 @@
+{
+  "schema": "dover.rail/1",
+  "id": "dover.envelope.rails",
+  "slug": "envelope-rails",
+  "name": "Envelope v1 Opt-In Rails",
+  "version": "1.0.0-rc2",
+  "license": "Apache-2.0",
+  "summary": "Opt-in MCP, stateless HTTP API, unsigned chain-anchor, and content-addressed storage rails for Envelope v1.",
+  "description": "Deterministic offline verification and unsigned transaction/storage intent rails for Envelope v1 signed records, Merkle proofs, anchors, and attestations.",
+  "author": {
+    "name": "Dover Labs",
+    "url": "https://doverlabs.xyz"
+  },
+  "repository": "https://github.com/dover-labs/envelope",
+  "privacyNote": "Offline and read-only by default. Never generates keys, never holds spend keys, and never broadcasts transactions.",
+  "entrypoints": {
+    "mcpStdio": {
+      "transport": "mcp_stdio",
+      "command": "node",
+      "args": [
+        "rails/agentic/mcp-server.mjs",
+        "--offline",
+        "--read-only"
+      ]
+    },
+    "mcpHttp": {
+      "transport": "mcp_http",
+      "defaultUrl": "http://127.0.0.1:4311/mcp"
+    },
+    "cliJson": {
+      "transport": "cli_json",
+      "command": "node",
+      "args": [
+        "rails/agentic/cli.mjs",
+        "--json",
+        "--offline"
+      ]
+    },
+    "httpApi": {
+      "transport": "http_json",
+      "command": "node",
+      "args": [
+        "rails/api/http-server.mjs"
+      ],
+      "openapi": "rails/api/openapi.json"
+    }
+  },
+  "capabilities": {
+    "readOnlyDefault": true,
+    "network": "none",
+    "airGapCompatible": true,
+    "filesystem": "read_scoped",
+    "spawnsProcess": false,
+    "backgroundWork": "none",
+    "touchesCrypto": true,
+    "unsignedOnly": true,
+    "noSpendKeys": true,
+    "inAppKeyGeneration": false,
+    "writeRequiresApproval": true,
+    "mutatingVerbs": [
+      "store_blob_local"
+    ],
+    "approvalLockFor": [
+      "anchor*",
+      "broadcast*",
+      "publish*",
+      "send*",
+      "sign*",
+      "spend*",
+      "store*",
+      "submit*",
+      "transfer*",
+      "withdraw*"
+    ]
+  },
+  "categories": {
+    "agentic": [
+      "mcp",
+      "cli-json"
+    ],
+    "api": [
+      "http"
+    ],
+    "chain": [
+      "evm",
+      "sui",
+      "bitcoin",
+      "solana"
+    ],
+    "storage": [
+      "local-cas",
+      "walrus",
+      "ipfs",
+      "arweave",
+      "filecoin"
+    ],
+    "attestation": [
+      "aws-nitro",
+      "jev-asic"
+    ],
+    "metering": [
+      "x402",
+      "l402"
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_rails_capabilities",
+      "summary": "List opt-in rail categories and nested adapters.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "digest_canonical",
+      "summary": "Compute Envelope v1 domain-separated SHA-256 digest.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "verify_merkle_proof",
+      "summary": "Verify Envelope v1 Merkle inclusion proof offline.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "verify_chain_anchor_receipt",
+      "summary": "Verify chain anchor receipt against policy offline.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "prepare_chain_anchor_tx",
+      "summary": "Prepare unsigned chain anchor or enclave registration intent.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "verify_storage_receipt",
+      "summary": "Verify content-addressed storage receipt and optional bytes offline.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "prepare_storage_put_intent",
+      "summary": "Prepare unsigned content-addressed storage publication intent.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "verify_attestation_record",
+      "summary": "Validate hardware/TEE attestation provenance record offline.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "store_blob_local",
+      "summary": "Write blob into a scoped local content-addressed store.",
+      "mutating": true,
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  ],
+  "tags": [
+    "verification",
+    "merkle",
+    "attestation",
+    "content-addressed",
+    "unsigned-intents"
+  ],
+  "digestSha256": "5c86f602333ad42d946511b19bf88ea757cca0deaf37df28df80e713b89cb2cd"
+}

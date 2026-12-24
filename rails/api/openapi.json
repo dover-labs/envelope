@@ -1,0 +1,20 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Envelope v1 Opt-In Verification API",
+    "version": "1.0.0-rc2",
+    "license": { "name": "Apache-2.0" }
+  },
+  "paths": {
+    "/health": { "get": { "summary": "Stateless liveness check", "responses": { "200": { "description": "OK" } } } },
+    "/rails/manifest.json": { "get": { "summary": "Neutral rail capability descriptor (dover.rail/1)", "responses": { "200": { "description": "OK" } } } },
+    "/v1/capabilities": { "get": { "summary": "List opt-in rail categories and nested adapters", "responses": { "200": { "description": "OK" } } } },
+    "/v1/digest": { "post": { "summary": "Compute Envelope v1 domain-separated SHA-256 digest", "responses": { "200": { "description": "OK" } } } },
+    "/v1/verify/merkle": { "post": { "summary": "Verify Merkle inclusion proof offline", "responses": { "200": { "description": "OK" } } } },
+    "/v1/verify/anchor": { "post": { "summary": "Verify chain anchor receipt against policy", "responses": { "200": { "description": "OK" } } } },
+    "/v1/verify/storage": { "post": { "summary": "Verify content-addressed storage receipt", "responses": { "200": { "description": "OK" } } } },
+    "/v1/verify/attestation": { "post": { "summary": "Validate hardware/TEE attestation record", "responses": { "200": { "description": "OK" } } } },
+    "/v1/prepare/anchor": { "post": { "summary": "Build unsigned chain anchor intent", "responses": { "200": { "description": "OK" } } } },
+    "/v1/prepare/storage": { "post": { "summary": "Build unsigned storage publication intent", "responses": { "200": { "description": "OK" } } } }
+  }
+}
